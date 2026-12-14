@@ -100,7 +100,7 @@ var lifecycle: std.atomic.Value(Lifecycle) = .init(.bootstrap);
 // Loader state.
 // -------------
 
-const DynObjectList = std.AutoArrayHashMapUnmanaged(DynObjectId, DynObject);
+const DynObjectList = std.array_hash_map.Auto(DynObjectId, DynObject);
 
 /// Kernel-thread-owned recursive transaction lock. Callbacks may reenter on the
 /// owner thread. Asynchronous signal-handler reentry is not supported.
@@ -154,10 +154,10 @@ const State = struct {
     preload_root_indices: std.ArrayList(usize) = .empty,
     preloads_processed: bool = false,
     dl_handles: DlHandleMap = .empty,
-    load_request_cache: std.StringArrayHashMapUnmanaged(usize) = .empty,
-    ifunc_resolved_addrs: std.AutoArrayHashMapUnmanaged(usize, usize) = .empty,
-    irel_resolved_targets: std.AutoArrayHashMapUnmanaged(usize, usize) = .empty,
-    unique_symbols: std.StringArrayHashMapUnmanaged(ResolvedSymbol) = .empty,
+    load_request_cache: std.array_hash_map.String(usize) = .empty,
+    ifunc_resolved_addrs: std.array_hash_map.Auto(usize, usize) = .empty,
+    irel_resolved_targets: std.array_hash_map.Auto(usize, usize) = .empty,
+    unique_symbols: std.array_hash_map.String(ResolvedSymbol) = .empty,
 
     // Owns native backend state. Worker handles borrow this runtime.
     libc_runtime: ?libc.Runtime = null,
@@ -181,7 +181,7 @@ const State = struct {
     // Intercepted allocations and retained API results.
     alloc_allocator: std.mem.Allocator = undefined,
     alloc_mutex: std.Io.Mutex = .init,
-    extra_allocations: std.AutoArrayHashMapUnmanaged(usize, TrackedAllocation) = .empty,
+    extra_allocations: std.array_hash_map.Auto(usize, TrackedAllocation) = .empty,
     extra_strs_z: std.ArrayList([:0]const u8) = .empty,
     extra_link_maps: std.ArrayList(*DlLinkMap) = .empty,
 };
@@ -4147,7 +4147,7 @@ fn retireObject(idx: usize) !void {
     logger.info("unload.retire: object={s} object_index={d} action=complete reserved_bytes={d} tls_capacity={d}", .{ dyn_object.name, idx, reservation.len, dyn_object.tls_capacity });
 }
 
-fn invalidateAddressCache(cache: *std.AutoArrayHashMapUnmanaged(usize, usize), base: usize, end: usize) void {
+fn invalidateAddressCache(cache: *std.array_hash_map.Auto(usize, usize), base: usize, end: usize) void {
     var i: usize = 0;
     while (i < cache.count()) {
         const key = cache.keys()[i];
@@ -4694,7 +4694,7 @@ const DlHandleMetadata = struct {
     open_count: usize,
 };
 
-const DlHandleMap = std.AutoArrayHashMapUnmanaged(u64, DlHandleMetadata);
+const DlHandleMap = std.array_hash_map.Auto(u64, DlHandleMetadata);
 
 const rtld_flags = struct {
     const lazy: c_int = 0x00001;
@@ -5485,7 +5485,7 @@ const ThreadInfos = struct {
     tls_participant: bool = false,
     authorized: bool = false,
 };
-const ThreadInfosMap = std.AutoArrayHashMapUnmanaged(usize, ThreadInfos);
+const ThreadInfosMap = std.array_hash_map.Auto(usize, ThreadInfos);
 
 const ThreadRoutineContext = struct {
     idx: usize,

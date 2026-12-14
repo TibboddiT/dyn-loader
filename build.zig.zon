@@ -1,7 +1,7 @@
 .{
     .name = .dyn_loader,
     .version = "0.0.0",
-    .minimum_zig_version = "0.18.0-dev.120+9fe22a29b",
+    .minimum_zig_version = "0.18.0-dev.1813+f034c7617",
     .dependencies = .{},
     .paths = .{
         "build.zig",

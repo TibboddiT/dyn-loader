@@ -42,7 +42,7 @@ pub const LoadSegment = struct {
     loaded_at: usize,
 };
 
-pub const LoadSegmentList = std.AutoArrayHashMapUnmanaged(usize, LoadSegment);
+pub const LoadSegmentList = std.array_hash_map.Auto(usize, LoadSegment);
 
 pub const DynSym = struct {
     // Strings borrow the retained ELF file mapping. `value` is `st_value`: it
@@ -81,7 +81,7 @@ pub const DynSymList = struct {
         len: usize = 0,
     };
 
-    names: std.StringArrayHashMapUnmanaged(Range) = .empty,
+    names: std.array_hash_map.String(Range) = .empty,
     indices: std.ArrayList(usize) = .empty,
 
     pub const empty: DynSymList = .{};
