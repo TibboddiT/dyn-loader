@@ -15,7 +15,7 @@ See [this thread](https://ziggit.dev/t/dynamic-linking-without-libc-adventures) 
 For now, the library always follows the latest "master" x86_64 tarball available on [ziglang.org](https://ziglang.org/download/).
 
 ```sh
-zig fetch --save=dyn_loader https://github.com/TibboddiT/dyn-loader/archive/refs/heads/main.tar.gz
+zig fetch --save=dyn_loader git+https://github.com/TibboddiT/dyn-loader
 ```
 
 ```zig
